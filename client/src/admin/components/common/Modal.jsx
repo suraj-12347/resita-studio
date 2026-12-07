@@ -1,0 +1,2 @@
+import {X} from "lucide-react";
+export default function Modal({open,title,onClose,children,size="md"}){if(!open)return null;return <div className="ad-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><section className={`ad-modal ad-modal-${size}`} role="dialog" aria-modal="true"><header><div><span className="ad-eyebrow">RESITA STUDIO</span><h2>{title}</h2></div><button className="ad-icon-button" onClick={onClose}><X size={19}/></button></header><div className="ad-modal-body">{children}</div></section></div>}

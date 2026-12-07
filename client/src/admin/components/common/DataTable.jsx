@@ -1,0 +1,2 @@
+import {Empty,Loading} from "./Feedback";
+export default function DataTable({columns,rows=[],loading=false,emptyTitle,emptyDescription}){if(loading)return <Loading label="Fetching records..."/>;if(!rows.length)return <Empty title={emptyTitle} description={emptyDescription}/>;return <div className="ad-table-wrap"><table className="ad-table"><thead><tr>{columns.map(c=><th key={c.key}>{c.label}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={r._id||r.id||i}>{columns.map(c=><td key={c.key}>{c.render?c.render(r):(r[c.key]??"—")}</td>)}</tr>)}</tbody></table></div>}

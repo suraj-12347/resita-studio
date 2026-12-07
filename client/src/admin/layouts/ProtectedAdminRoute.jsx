@@ -1,0 +1,2 @@
+import {Navigate,Outlet,useLocation} from "react-router-dom";import {useAdminAuth} from "../context/AdminAuthContext";import {Loading} from "../components/common/Feedback";
+export default function ProtectedAdminRoute(){const {user,loading}=useAdminAuth(),loc=useLocation();if(loading)return <div className="ad-auth-loading"><Loading label="Checking admin session..."/></div>;return user?.role==="admin"?<Outlet/>:<Navigate to="/admin/login" replace state={{from:loc}}/>}

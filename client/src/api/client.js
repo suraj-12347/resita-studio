@@ -1,0 +1,13 @@
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1').replace(/\/$/, '');
+let accessToken = localStorage.getItem('resita_access_token') || '';
+let refreshToken = localStorage.getItem('resita_refresh_token') || '';
+let refreshing = null;
+export const setTokens = (access, refresh = refreshToken) => { accessToken = access || ''; refreshToken = refresh || ''; if (accessToken) localStorage.setItem('resita_access_token', accessToken); else localStorage.removeItem('resita_access_token'); if (refreshToken) localStorage.setItem('resita_refresh_token', refreshToken); else localStorage.removeItem('resita_refresh_token'); };
+export const clearTokens = () => setTokens('', '');
+async function refreshAccess() { if (!refreshToken) return false; if (!refreshing) refreshing = fetch(`${API_BASE}/auth/refresh`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({refreshToken}) }).then(async r => { const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.message || 'Session expired'); const d=j.data || {}; setTokens(d.accessToken, d.refreshToken || refreshToken); return true; }).catch(()=>{ clearTokens(); return false; }).finally(()=>{refreshing=null;}); return refreshing; }
+export async function api(path, options={}) { const { auth=true, headers={}, body, ...rest } = options; const send = () => fetch(`${API_BASE}${path.startsWith('/')?path:`/${path}`}`, { ...rest, headers:{ ...(body && !(body instanceof FormData) ? {'Content-Type':'application/json'} : {}), ...(auth && accessToken ? {Authorization:`Bearer ${accessToken}`} : {}), ...headers }, body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body) }); let response=await send(); if(response.status===401 && auth && refreshToken){ const ok=await refreshAccess(); if(ok) response=await send(); } const json=await response.json().catch(()=>({})); if(!response.ok) { const error=new Error(json.message || `Request failed (${response.status})`); error.status=response.status; error.errors=json.errors; throw error; } return json; }
+export const apiData = async (path, options) => (await api(path, options)).data;
+export const mediaUrl = (url) => !url ? '' : /^https?:\/\//i.test(url) ? url : `${API_BASE.replace(/\/api\/v1$/,'')}${url.startsWith('/')?url:`/${url}`}`;
+export const money = (value) => `₹${Number(value || 0).toLocaleString('en-IN')}`;
+export const productImage = (p) => mediaUrl(p?.images?.[0]?.url || p?.images?.[0]?.src || p?.images?.[0] || p?.image);
+export const normalizeProduct = (p) => ({ ...p, id:String(p?._id || p?.id || ''), image:productImage(p), oldPrice:p?.compareAtPrice || p?.oldPrice || 0, price:Number(p?.price || 0), link:`/products/${p?.slug || p?._id || p?.id}` });

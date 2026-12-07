@@ -1,0 +1,2 @@
+import {titleCase} from "../../utils/adminHelpers";
+export default function StatusBadge({value}){const v=String(value||"unknown").toLowerCase();const tone=["active","approved","published","paid","delivered","verified","confirmed"].includes(v)?"good":["pending","processing","shipped","out_for_delivery","reserved","draft"].includes(v)?"warn":["blocked","deleted","rejected","cancelled","failed","returned","inactive"].includes(v)?"bad":"neutral";return <span className={`ad-badge ${tone}`}>{titleCase(v)}</span>}

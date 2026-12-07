@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+
+
+
+
+
+
+/* #e8d5c8 */
+
+:root {
+  --ss-primary-color: #e90d70;
+  --ss-bg2-color: #f3f3f3;
+  --ss-font-color: #21111c;
+  --ss-placeholder-color: #8c7a80;
+  --ss-disabled-color: #ded5d3;
+  --ss-bg-color: #f4e3d9;
+  --ss-border-color: #e90dd7;
+  --ss-highlight-color: #f8b5d0;
+  --ss-focus-color: var(--ss-primary-color);
+  --ss-success-color: #00b755;
+  --ss-error-color: red;
+
+  --ss-main-height: 40px;
+  --ss-content-height: 300px;
+  --ss-search-height: 40px;
+  --ss-option-height: auto;
+
+  --ss-spacing-l: 9px;
+  --ss-spacing-m: 7px;
+  --ss-spacing-s: 5px;
+
+  --ss-animation-timing: 0.2s;
+  --ss-border-radius: 4px;
+}
+
+h1,
+h2 {
+  font-family: "Fraunces", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+

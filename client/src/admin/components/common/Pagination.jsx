@@ -1,0 +1,2 @@
+import {ChevronLeft,ChevronRight} from "lucide-react";
+export default function Pagination({pagination,page,setPage}){const pages=pagination?.pages||pagination?.totalPages||1;if(pages<=1)return null;return <div className="ad-pagination"><span>{pagination.total??0} records · Page {page} of {pages}</span><div><button disabled={page<=1} onClick={()=>setPage(page-1)}><ChevronLeft size={15}/> Previous</button><button disabled={page>=pages} onClick={()=>setPage(page+1)}>Next <ChevronRight size={15}/></button></div></div>}

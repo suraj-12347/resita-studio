@@ -1,0 +1,1 @@
+export default function EmptyState({ title="Nothing here yet", description="There is no data to display." }) { return <div className="admin-empty"><div className="admin-empty-icon">✦</div><h3>{title}</h3><p>{description}</p></div>; }

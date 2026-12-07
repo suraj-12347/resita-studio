@@ -1,0 +1,2 @@
+import {Menu,ExternalLink} from "lucide-react";import {useAdminAuth} from "../context/AdminAuthContext";
+export default function AdminTopbar({onMenu}){const {user}=useAdminAuth();return <header className="ad-topbar"><button className="ad-menu-button" onClick={onMenu}><Menu/></button><div><b>Welcome back{user?.name?`, ${user.name.split(" ")[0]}`:""}</b><small>Your store workspace</small></div><a href="/" target="_blank" rel="noreferrer">View storefront <ExternalLink size={14}/></a></header>}
