@@ -115,23 +115,8 @@ const envSchema = z
       });
     }
 
-    // Production SMS validation
-    if (
-      data.NODE_ENV === "production" &&
-      data.SMS_PROVIDER !== "msg91"
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["SMS_PROVIDER"],
-        message:
-          "Production must use MSG91 for authentication OTP delivery",
-      });
-    }
-
-    if (
-      data.NODE_ENV === "production" &&
-      data.SMS_PROVIDER === "msg91"
-    ) {
+    // MSG91 configuration validation
+    if (data.SMS_PROVIDER === "msg91") {
       for (const field of [
         "MSG91_AUTH_KEY",
         "MSG91_OTP_FLOW_TEMPLATE_ID",
@@ -140,7 +125,7 @@ const envSchema = z
           ctx.addIssue({
             code: "custom",
             path: [field],
-            message: `${field} is required when MSG91 OTP delivery is enabled in production`,
+            message: `${field} is required when MSG91 is enabled`,
           });
         }
       }

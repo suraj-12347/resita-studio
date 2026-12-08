@@ -90,6 +90,15 @@ export const requestOtp = async ({
   purpose,
   userId = null,
 }) => {
+  // SMS OTP is unavailable until a provider is configured.
+  // Email OTP continues to work normally.
+  if (channel === "sms" && !smsConfig.isConfigured) {
+    throw new ApiError(
+      503,
+      "SMS OTP is currently unavailable. Please use email OTP."
+    );
+  }
+
   const normalizedTarget = normalizeTarget(target, channel);
 
   let user = null;

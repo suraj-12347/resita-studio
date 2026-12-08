@@ -33,7 +33,7 @@ services:
     environment:
       NODE_ENV: development
       PORT: 5000
-      MONGODB_URI: mongodb://mongodb:27017/resita_studio?replicaSet=rs0
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/resita_studio?replicaSet=rs0}
       CLIENT_URL: http://localhost:5173
       API_PREFIX: /api/v1
       OTP_HASH_SECRET: ${OTP_HASH_SECRET}
