@@ -1,11 +1,21 @@
-node_modules/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-uploads/*
-!uploads/.gitkeep
-coverage/
-.nyc_output/
+
+# Dependencies
+node_modules/
+
+# Logs
 *.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db

@@ -3,11 +3,18 @@
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Postman and local documents
 .postman/
 document.txt
 
 # Database backups
 backups/
+*.archive
+*.archive.gz
 
 # Dependencies
 node_modules/
@@ -22,12 +29,9 @@ build/
 *.log
 npm-debug.log*
 
-# Runtime files
+# Runtime and OS files
 .DS_Store
 Thumbs.db
-
-# Local uploads
-resita-backend/uploads/
 
 # Unwanted local files
 *.zip
