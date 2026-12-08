@@ -1,32 +1,43 @@
 
-const parseBoolean = (value, fallback = false) => {
-  if (value === undefined || value === "") return fallback;
-  return value.toLowerCase() === "true";
-};
-
-const smtpPort = Number(process.env.SMTP_PORT || 587);
-
-if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
-  throw new Error("Invalid SMTP_PORT configuration");
-}
+import { env } from "./env.js";
 
 export const emailConfig = Object.freeze({
-  host: process.env.SMTP_HOST?.trim() || "",
-  port: smtpPort,
-  secure: parseBoolean(
-    process.env.SMTP_SECURE,
-    smtpPort === 465
-  ),
-  user: process.env.SMTP_USER?.trim() || "",
-  pass: process.env.SMTP_PASS || "",
-  from: process.env.EMAIL_FROM?.trim() || "",
+  provider: env.EMAIL_PROVIDER,
 
-  get isConfigured() {
+  // Gmail SMTP
+  host: env.SMTP_HOST,
+  port: env.SMTP_PORT,
+  secure: env.SMTP_SECURE,
+  user: env.SMTP_USER,
+  pass: env.SMTP_PASS || "",
+  from: env.EMAIL_FROM,
+
+  // Brevo API
+  brevoApiKey: env.BREVO_API_KEY || "",
+  brevoSenderEmail: env.BREVO_SENDER_EMAIL,
+  brevoSenderName: env.BREVO_SENDER_NAME,
+
+  get isSmtpConfigured() {
     return Boolean(
       this.host &&
       this.user &&
       this.pass &&
       this.from
     );
+  },
+
+  get isBrevoConfigured() {
+    return Boolean(
+      this.brevoApiKey &&
+      this.brevoSenderEmail
+    );
+  },
+
+  get isConfigured() {
+    if (this.provider === "brevo") {
+      return this.isBrevoConfigured;
+    }
+
+    return this.isSmtpConfigured;
   },
 });

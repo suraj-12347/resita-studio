@@ -58,7 +58,12 @@ const envSchema = z
       .max(365)
       .default(30),
 
-    // Email SMTP
+    // Email provider selection
+    EMAIL_PROVIDER: z
+      .enum(["smtp", "brevo"])
+      .default("smtp"),
+
+    // Gmail SMTP
     SMTP_HOST: z.string().trim().default(""),
 
     SMTP_PORT: z.coerce
@@ -77,10 +82,21 @@ const envSchema = z
     ),
 
     SMTP_USER: z.string().trim().default(""),
-
     SMTP_PASS: optionalSecret,
-
     EMAIL_FROM: z.string().trim().default(""),
+
+    // Brevo HTTPS Email API
+    BREVO_API_KEY: optionalSecret,
+
+    BREVO_SENDER_EMAIL: z
+      .string()
+      .trim()
+      .default(""),
+
+    BREVO_SENDER_NAME: z
+      .string()
+      .trim()
+      .default("Resita Studio"),
 
     // Razorpay credentials
     RAZORPAY_KEY_ID: optionalSecret,
@@ -131,19 +147,47 @@ const envSchema = z
       }
     }
 
-    // Production SMTP validation
+    // Production email provider validation
     if (data.NODE_ENV === "production") {
-      for (const field of [
-        "SMTP_HOST",
-        "SMTP_USER",
-        "SMTP_PASS",
-        "EMAIL_FROM",
-      ]) {
-        if (!data[field]) {
+      if (data.EMAIL_PROVIDER === "smtp") {
+        for (const field of [
+          "SMTP_HOST",
+          "SMTP_USER",
+          "SMTP_PASS",
+          "EMAIL_FROM",
+        ]) {
+          if (!data[field]) {
+            ctx.addIssue({
+              code: "custom",
+              path: [field],
+              message: `${field} is required when SMTP is the production email provider`,
+            });
+          }
+        }
+      }
+
+      if (data.EMAIL_PROVIDER === "brevo") {
+        for (const field of [
+          "BREVO_API_KEY",
+          "BREVO_SENDER_EMAIL",
+        ]) {
+          if (!data[field]) {
+            ctx.addIssue({
+              code: "custom",
+              path: [field],
+              message: `${field} is required when Brevo is the production email provider`,
+            });
+          }
+        }
+
+        if (
+          data.BREVO_SENDER_EMAIL &&
+          !z.string().email().safeParse(data.BREVO_SENDER_EMAIL).success
+        ) {
           ctx.addIssue({
             code: "custom",
-            path: [field],
-            message: `${field} is required for production email delivery`,
+            path: ["BREVO_SENDER_EMAIL"],
+            message: "BREVO_SENDER_EMAIL must be a valid email address",
           });
         }
       }
